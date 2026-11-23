@@ -43,6 +43,7 @@
             echo "declared more than once" >&2
             exit 1
           fi
+          : > declared-columns.tex
           while read -r hex char; do
             expected=$(printf "\\U$(printf %08X "0x$hex")")
             if [ "$char" != "$expected" ]; then
@@ -52,6 +53,10 @@
             case $hex in
               221A) printf 'U+%s $%sx$ \\texttt{$%sx$}\\par\n' "$hex" "$char" "$char" ;;
               *) printf 'U+%s %s \\texttt{%s}\\par\n' "$hex" "$char" "$char" ;;
+            esac
+            case $hex in
+              221A|263A|2423|2013|2012) ;;
+              *) printf '\\column{U+%s}{%s}\n' "$hex" "$char" >> declared-columns.tex ;;
             esac
           done < declared > declared-characters.tex
           cp ${./test/characters.tex} characters.tex

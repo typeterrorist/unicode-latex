@@ -5,7 +5,20 @@
 \usepackage{upgreek}
 \usepackage{utf8}
 \usepackage{interrobang}
+% In typewriter text a character is as wide as x, to a hundredth of a
+% point, so that code keeps its columns.
+\newlength\xwidth
+\newlength\charwidth
+\newcommand\column[2]{%
+  \settowidth\xwidth{\texttt{x}}%
+  \settowidth\charwidth{\texttt{#2}}%
+  \advance\charwidth-\xwidth
+  \ifdim\charwidth<0pt \charwidth-\charwidth\fi
+  \ifdim\charwidth>0.01pt
+    \errmessage{#1 is not as wide as x in typewriter text}%
+  \fi}
 \begin{document}
 \input{declared-characters}
 U+203D ‽ \texttt{‽}
+\input{declared-columns}
 \end{document}
